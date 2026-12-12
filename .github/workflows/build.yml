@@ -111,7 +111,7 @@ jobs:
             # the stock kernel, so MediaTek/Xiaomi vendor modules see the same
             # kernel internals they were built against.
             repo sync -c -j$(nproc) --no-tags --no-clone-bundle --optimized-fetch \
-              $(repo list -n | grep -vx common)
+              $(repo list -p | grep -vx common)
             rm -rf common && mkdir common && cd common
             git init -q
             git fetch -q --depth=1 https://android.googlesource.com/kernel/common "${{ inputs.gki_ref }}"
