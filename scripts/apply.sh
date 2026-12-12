@@ -77,6 +77,18 @@ if [ "$POWER" = "y" ]; then
 	grep -q 'dirty_writeback_interval = 15 \* 100' "$WB"
 fi
 
+echo "==> Robinhood: keep exports needed by stock duchamp modules"
+# Stock vendor si_haptic.ko (vibrator) imports shmem_aops, which the GKI
+# export list trims. Without it the vibrator driver does not load.
+# Found by kmi_check.py.
+LIST="$COMMON/android/abi_gki_aarch64_mtk"
+for sym in shmem_aops; do
+	if ! grep -q "^  $sym\$" "$LIST"; then
+		echo "  $sym" >> "$LIST"
+		echo "added to $(basename "$LIST"): $sym"
+	fi
+done
+
 echo "==> Robinhood: clean version string (no -dirty)"
 sed -i 's/-dirty//g' "$COMMON/scripts/setlocalversion" || true
 sed -i 's/check_defconfig//' "$COMMON/build.config.gki" || true
