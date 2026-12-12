@@ -1,0 +1,4 @@
+# Symbols that kmi_check.py should not report.
+# Only vendor (MediaTek/Xiaomi) symbols that a vendor module provides on the
+# phone but that are missing from the reference module set. Never put GKI
+# kernel symbols here.
